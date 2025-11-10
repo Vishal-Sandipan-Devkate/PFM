@@ -1,0 +1,416 @@
+/* Expense Section Specific Styles */
+.expense-section {
+  border-top: 4px solid #ef4444;
+}
+
+/* Expense Badge */
+.expense-badge {
+  background: linear-gradient(135deg, #fee2e2 0%, #fecaca 100%);
+  color: #991b1b;
+  border: 2px solid #ef4444;
+}
+
+/* Expense Stats */
+.expense-stat {
+  border-left: 3px solid #ef4444;
+}
+
+.expense-stat .stat-value {
+  color: #ef4444;
+}
+
+/* Expense Transaction Item */
+.expense-item {
+  border-left: 4px solid #ef4444;
+}
+
+.expense-item:hover {
+  box-shadow: 0 4px 12px rgba(239, 68, 68, 0.15);
+}
+
+/* Expense Icon Wrapper */
+.expense-icon {
+  background: linear-gradient(135deg, #fee2e2 0%, #fecaca 100%);
+}
+
+/* Expense Amount */
+.expense-amount {
+  color: #ef4444;
+}
+
+/* Transaction Category Badge */
+.transaction-category {
+  display: inline-block;
+  padding: 0.25rem 0.75rem;
+  background: #fee2e2;
+  color: #991b1b;
+  border-radius: 20px;
+  font-size: 0.75rem;
+  font-weight: 600;
+  text-transform: capitalize;
+  margin-bottom: 0.25rem;
+  border: 1px solid #fecaca;
+}
+
+/* Category-specific Colors */
+.transaction-category.food {
+  background: #fef3c7;
+  color: #92400e;
+  border-color: #fde68a;
+}
+
+.transaction-category.transport {
+  background: #dbeafe;
+  color: #1e40af;
+  border-color: #bfdbfe;
+}
+
+.transaction-category.shopping {
+  background: #fce7f3;
+  color: #831843;
+  border-color: #fbcfe8;
+}
+
+.transaction-category.entertainment {
+  background: #e0e7ff;
+  color: #3730a3;
+  border-color: #c7d2fe;
+}
+
+.transaction-category.bills {
+  background: #f3e8ff;
+  color: #6b21a8;
+  border-color: #e9d5ff;
+}
+
+.transaction-category.health {
+  background: #ccfbf1;
+  color: #134e4a;
+  border-color: #99f6e4;
+}
+
+.transaction-category.education {
+  background: #ddd6fe;
+  color: #5b21b6;
+  border-color: #c4b5fd;
+}
+
+/* Enhanced Expense Item Animations */
+.expense-item {
+  position: relative;
+  overflow: hidden;
+}
+
+.expense-item::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: -100%;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(
+    90deg,
+    transparent,
+    rgba(239, 68, 68, 0.05),
+    transparent
+  );
+  transition: left 0.5s ease;
+}
+
+.expense-item:hover::before {
+  left: 100%;
+}
+
+/* Expense-specific Empty State */
+.expense-section .empty-state {
+  background: linear-gradient(135deg, #fef2f2 0%, #fee2e2 100%);
+  border-radius: 12px;
+  border: 2px dashed #fca5a5;
+}
+
+.expense-section .empty-icon {
+  color: #ef4444;
+  filter: drop-shadow(0 4px 8px rgba(239, 68, 68, 0.2));
+}
+
+/* Expense Delete Button Hover */
+.expense-item .btn-delete {
+  background: #fee2e2;
+  color: #dc2626;
+  border: 1px solid #fca5a5;
+}
+
+.expense-item .btn-delete:hover:not(:disabled) {
+  background: #fecaca;
+  border-color: #f87171;
+  box-shadow: 0 4px 12px rgba(239, 68, 68, 0.25);
+}
+
+/* Expense Confirm Button */
+.expense-item .btn-confirm {
+  background: #ef4444;
+}
+
+.expense-item .btn-confirm:hover:not(:disabled) {
+  background: #dc2626;
+}
+
+/* Amount Highlight on Hover */
+.expense-item:hover .expense-amount {
+  transform: scale(1.08);
+  text-shadow: 0 2px 8px rgba(239, 68, 68, 0.3);
+}
+
+/* Expense Loading State */
+.expense-item.deleting {
+  background: linear-gradient(
+    90deg,
+    #fef2f2 0%,
+    #fee2e2 50%,
+    #fef2f2 100%
+  );
+  background-size: 200% 100%;
+  animation: expenseShimmer 1.5s infinite;
+}
+
+@keyframes expenseShimmer {
+  0% {
+    background-position: -200% 0;
+  }
+  100% {
+    background-position: 200% 0;
+  }
+}
+
+/* Category Icon Animation */
+.expense-icon {
+  transition: all 0.3s ease;
+}
+
+.expense-item:hover .expense-icon {
+  transform: rotate(10deg) scale(1.1);
+}
+
+/* Expense Stats Hover Effect */
+.expense-stat:hover {
+  background: #fef2f2;
+  border-left-color: #dc2626;
+  transform: translateY(-3px);
+  box-shadow: 0 4px 12px rgba(239, 68, 68, 0.15);
+}
+
+/* Warning for High Expenses */
+.expense-item.high-expense {
+  border-left-width: 6px;
+  animation: pulseWarning 2s infinite;
+}
+
+@keyframes pulseWarning {
+  0%, 100% {
+    box-shadow: 0 0 0 0 rgba(239, 68, 68, 0.4);
+  }
+  50% {
+    box-shadow: 0 0 0 8px rgba(239, 68, 68, 0);
+  }
+}
+
+/* Expense Total Badge Animation */
+.expense-badge {
+  animation: slideInBounce 0.6s ease-out;
+}
+
+@keyframes slideInBounce {
+  0% {
+    opacity: 0;
+    transform: translateX(30px);
+  }
+  60% {
+    transform: translateX(-5px);
+  }
+  100% {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+/* Responsive Adjustments for Expense Section */
+@media (max-width: 768px) {
+  .transaction-category {
+    font-size: 0.7rem;
+    padding: 0.2rem 0.6rem;
+  }
+
+  .expense-item .transaction-icon-wrapper {
+    width: 45px;
+    height: 45px;
+    font-size: 1.35rem;
+  }
+}
+
+@media (max-width: 480px) {
+  .expense-section .section-title {
+    font-size: 1.125rem;
+  }
+
+  .expense-badge {
+    font-size: 0.85rem;
+  }
+
+  .transaction-category {
+    font-size: 0.65rem;
+    padding: 0.15rem 0.5rem;
+  }
+
+  .expense-item .transaction-source {
+    font-size: 0.95rem;
+  }
+}
+
+/* Print Styles for Expenses */
+@media print {
+  .expense-section {
+    page-break-inside: avoid;
+  }
+
+  .expense-item {
+    border: 1px solid #fee2e2;
+    margin-bottom: 0.5rem;
+  }
+
+  .btn-delete,
+  .delete-confirm {
+    display: none;
+  }
+
+  .expense-amount {
+    font-weight: 900;
+  }
+}
+
+/* Accessibility Enhancements */
+.expense-item:focus-within {
+  outline: 2px solid #ef4444;
+  outline-offset: 2px;
+}
+
+/* Smooth Color Transitions */
+.expense-item,
+.expense-badge,
+.expense-stat,
+.expense-icon,
+.expense-amount {
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+/* Hover Effects for Better User Feedback */
+.expense-section .transaction-item:hover .transaction-source {
+  color: #dc2626;
+}
+
+.expense-section .transaction-item:hover .transaction-category {
+  transform: scale(1.05);
+  box-shadow: 0 2px 4px rgba(239, 68, 68, 0.2);
+}
+
+/* Staggered Animation for Multiple Expense Items */
+.expense-item:nth-child(1) { animation-delay: 0.1s; }
+.expense-item:nth-child(2) { animation-delay: 0.15s; }
+.expense-item:nth-child(3) { animation-delay: 0.2s; }
+.expense-item:nth-child(4) { animation-delay: 0.25s; }
+.expense-item:nth-child(5) { animation-delay: 0.3s; }
+.expense-item:nth-child(6) { animation-delay: 0.35s; }
+
+/* Enhanced Delete Confirmation for Expenses */
+.expense-item .delete-confirm {
+  background: white;
+  padding: 0.25rem;
+  border-radius: 8px;
+  box-shadow: 0 4px 12px rgba(239, 68, 68, 0.2);
+}
+
+/* Gradient Overlay Effect on Hover */
+.expense-item::after {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: linear-gradient(
+    135deg,
+    transparent 0%,
+    rgba(239, 68, 68, 0.02) 100%
+  );
+  opacity: 0;
+  transition: opacity 0.3s ease;
+  pointer-events: none;
+}
+
+.expense-item:hover::after {
+  opacity: 1;
+}
+
+/* Z-index Management */
+.expense-item {
+  position: relative;
+  z-index: 1;
+}
+
+.expense-item:hover {
+  z-index: 2;
+}
+
+/* Mobile Touch Feedback */
+@media (hover: none) and (pointer: coarse) {
+  .expense-item:active {
+    background: #fef2f2;
+    transform: scale(0.98);
+  }
+
+  .btn-delete:active {
+    transform: scale(0.95);
+  }
+}
+
+/* Loading Skeleton for Expense Items (Optional) */
+.expense-item.skeleton {
+  background: linear-gradient(
+    90deg,
+    #fef2f2 0%,
+    #fee2e2 50%,
+    #fef2f2 100%
+  );
+  background-size: 200% 100%;
+  animation: skeleton-loading 1.5s ease-in-out infinite;
+}
+
+@keyframes skeleton-loading {
+  0% {
+    background-position: 200% 0;
+  }
+  100% {
+    background-position: -200% 0;
+  }
+}
+
+/* Dark Mode Support (Optional) */
+@media (prefers-color-scheme: dark) {
+  .expense-section {
+    background: #1e1e1e;
+    border-top-color: #ef4444;
+  }
+
+  .expense-badge {
+    background: linear-gradient(135deg, #7f1d1d 0%, #991b1b 100%);
+    color: #fecaca;
+  }
+
+  .expense-item {
+    background: #2a2a2a;
+    border-left-color: #ef4444;
+  }
+
+  .expense-icon {
+    background: linear-gradient(135deg, #7f1d1d 0%, #991b1b 100%);
+  }
+}
